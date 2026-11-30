@@ -1,0 +1,16 @@
+{
+ "featurescontexts": [
+  {
+   "subscription": 361466,
+   "available_features": []
+  },
+  {
+   "subscription": 367471,
+   "available_features": [
+    "app.business_intelligence",
+    "app.business_intelligence.budget_and_forecast",
+    "app.business_intelligence.custom_reporting"
+   ]
+  }
+ ]
+}

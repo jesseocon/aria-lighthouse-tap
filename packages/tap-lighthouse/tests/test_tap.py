@@ -26,6 +26,7 @@ def test_discover_streams() -> None:
         "events",
         "holidays",
         "demand",
+        "forecast-v2",
         "smart-insights",
         "ota-ranking-summary",
         "ota-ranking-daily",

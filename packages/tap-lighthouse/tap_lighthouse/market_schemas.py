@@ -209,3 +209,59 @@ def build_rate_strategy_schema(kind: str) -> dict[str, Any]:
         msg = f"Unknown rate strategy kind: {kind}"
         raise ValueError(msg)
     return th.PropertiesList(*_rate_strategy_common(), *props).to_dict()
+
+
+def build_forecast_v2_schema() -> dict[str, Any]:
+    """forecast-v2: the Forecast page's day-by-day grid, one row per stay date and grid row."""
+    from tap_lighthouse.forecast_api import CAPACITY_FIELDS, COLUMN_GROUP_TITLES, COLUMN_GROUPS, MEASURES
+
+    metrics = [
+        th.Property(
+            f"{prefix}_{measure}",
+            th.NumberType,
+            description=f"{COLUMN_GROUP_TITLES[prefix]}: {label}. Null where the page shows --",
+        )
+        for prefix in COLUMN_GROUPS.values()
+        for measure, label in MEASURES.items()
+    ]
+    capacity = {
+        "physical_rooms": "Rooms in the hotel that day (hotel row only)",
+        "out_of_order_rooms": "Rooms out of order that day (hotel row only)",
+        "available_rooms": "Rooms available to sell: physical minus out of order (hotel row only)",
+    }
+    return th.PropertiesList(
+        th.Property("hotel_id", th.StringType, required=True, description="Lighthouse hotel id the connection is set to"),
+        th.Property(
+            "forecast_subscription_id",
+            th.StringType,
+            description="Business Intelligence subscription the Forecast page reads (bi_redirect_id of hotel_id)",
+        ),
+        th.Property("forecast_entry_id", th.StringType, description="Forecast entry shown (the main forecast)"),
+        th.Property("as_of_date", th.DateType, required=True, description="Day this snapshot was read"),
+        th.Property("month", th.StringType, description="Calendar month requested, YYYY-MM"),
+        th.Property("stay_date", th.DateType, required=True, description="Night the numbers are for"),
+        th.Property(
+            "row_key",
+            th.StringType,
+            required=True,
+            description="Grid row: 'total' for the hotel, else the Lighthouse category or segment id",
+        ),
+        th.Property("parent_row_key", th.StringType, description="row_key of the row this one rolls up into"),
+        th.Property("row_level", th.IntegerType, description="0 hotel total, 1 category, 2 segment"),
+        th.Property("row_type", th.StringType, description="hotel, category or segment"),
+        th.Property("row_label", th.StringType, description="Row name as on the page (Total for the hotel)"),
+        th.Property("category_id", th.StringType, description="Category (Transient, Group, Contracted, Other) id"),
+        th.Property("category_name", th.StringType, description="Category name"),
+        th.Property("segment_id", th.StringType, description="Market segment id (segment rows only)"),
+        th.Property("segment_name", th.StringType, description="Market segment name (segment rows only)"),
+        th.Property("is_visible", th.BooleanType, description="Lighthouse shows this row in the hierarchy"),
+        th.Property("sort_order", th.IntegerType, description="Row order on the page within a stay date"),
+        *metrics,
+        *(th.Property(name, th.IntegerType, description=capacity[name]) for name in CAPACITY_FIELDS),
+        th.Property(
+            "extra_metrics",
+            th.StringType,
+            description="JSON: column groups Lighthouse returned that have no columns here, by data type",
+        ),
+        th.Property("extracted_at", th.DateTimeType, description="When the row was read"),
+    ).to_dict()

@@ -99,6 +99,7 @@ version = "0.1.0"
 source = { directory = "../aria-runner" }
 dependencies = [
     { name = "alembic" },
+    { name = "aria-sheets-table" },
     { name = "google-cloud-run" },
     { name = "google-cloud-storage" },
     { name = "jsonschema" },
@@ -119,6 +120,7 @@ browser = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.13" },
+    { name = "aria-sheets-table", git = "https://github.com/growth-nirvana/tap-googlesheetsrange.git?subdirectory=packages%2Fsheets-table&rev=v1.6.0" },
     { name = "croniter", marker = "extra == 'api'", specifier = ">=3.0" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115" },
     { name = "fastapi", marker = "extra == 'browser'", specifier = ">=0.115" },
@@ -147,6 +149,11 @@ dev = [
     { name = "pytest", specifier = ">=8.3" },
     { name = "ruff", specifier = ">=0.6" },
 ]
+
+[[package]]
+name = "aria-sheets-table"
+version = "1.6.0"
+source = { git = "https://github.com/growth-nirvana/tap-googlesheetsrange.git?subdirectory=packages%2Fsheets-table&rev=v1.6.0#259a51290461584b232a04059662fbc817cb5abe" }
 
 [[package]]
 name = "attrs"

@@ -36,6 +36,12 @@ sources:
       - name: demand
         identifier: "{{ var('source') }}__demand_hotel_{{ var('hotel_id') }}"
         description: Daily snapshot of the market demand index per stay date (Demand API).
+      - name: forecast_v2
+        identifier: "{{ var('source') }}__forecast_v2_hotel_{{ var('hotel_id') }}"
+        description: >-
+          Daily snapshot of the Forecast page's day-by-day grid (Budget & Forecast API): user
+          forecast, OTB, group block, budget, BI and RMS forecast per stay date and hotel, category
+          and segment row.
       - name: smart_insights
         identifier: "{{ var('source') }}__smart_insights_hotel_{{ var('hotel_id') }}"
         description: Daily snapshot of Smart Insights KPIs per stay date.

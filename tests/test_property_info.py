@@ -27,6 +27,7 @@ def test_build_stream_maps_names_api_streams() -> None:
         "events",
         "holidays",
         "demand",
+        "forecast-v2",
         "smart-insights",
         "ota-ranking-summary",
         "ota-ranking-daily",

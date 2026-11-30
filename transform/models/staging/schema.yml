@@ -121,6 +121,22 @@ models:
       - name: parent_row_key
         description: Parent row_key within the same run_id (null for date totals).
 
+  - name: stg_mlt_lighthouse_ota__forecast_v2
+    description: Latest Forecast page row per as-of date, stay date and grid row (hotel, category, segment).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [hotel_id, as_of_date, stay_date, row_key]
+    columns:
+      - name: property_id
+        tests: [not_null]
+      - name: as_of_date
+        tests: [not_null]
+      - name: stay_date
+        tests: [not_null]
+      - name: row_key
+        tests: [not_null]
+
   - name: stg_mlt_lighthouse_ota__forecast
     description: >-
       Wide forecast rows with typed run_timestamp, stay_date, and hierarchy join keys

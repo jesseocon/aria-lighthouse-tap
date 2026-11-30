@@ -1,0 +1,178 @@
+{
+ "data": [
+  {
+   "id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "parent_id": null,
+   "name": "Transient",
+   "visible": true
+  },
+  {
+   "id": "3595eaa9-d1b6-42d2-863f-f32e71fd2810",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "Complimentary",
+   "visible": true
+  },
+  {
+   "id": "df03ba90-4ae5-42df-bc49-e57b0c60d1e4",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "GLOBAL PROMOTIONS",
+   "visible": true
+  },
+  {
+   "id": "e2904964-b068-4083-967f-3de1edabeb02",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "GOVERNMENT",
+   "visible": true
+  },
+  {
+   "id": "e078d3dc-60b4-4024-9a05-6c0f6d3f52fd",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "LOCAL PROMOTIONS",
+   "visible": true
+  },
+  {
+   "id": "f5c00f49-4244-41d2-b8cf-dce920535d42",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "LOYALTY",
+   "visible": true
+  },
+  {
+   "id": "22b89f98-1ed8-4fdf-b32d-d77f828a70cd",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "MEMBER DISCOUNTS",
+   "visible": true
+  },
+  {
+   "id": "1d3bb103-04e1-4873-ac1a-1be1578d2502",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "NEGOTIATED GLOBAL",
+   "visible": true
+  },
+  {
+   "id": "a7843447-be93-4ae9-b7e2-997b5c0ba54c",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "NEGOTIATED LOCAL",
+   "visible": true
+  },
+  {
+   "id": "3edc1190-31e7-4e79-87fd-eaa242b42a29",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "OTA PACKAGE AND OPAQUE",
+   "visible": true
+  },
+  {
+   "id": "a46d9793-e623-4d7a-bfdb-607fa55d688f",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "OTA PROMOTIONS",
+   "visible": true
+  },
+  {
+   "id": "6e9c8af2-9985-41a2-8f10-baaf0e9642e7",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "OTA RETAIL",
+   "visible": true
+  },
+  {
+   "id": "4f6297ee-6b93-4218-a68f-3f64cbfb97f8",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "RETAIL",
+   "visible": true
+  },
+  {
+   "id": "778997a7-f50f-4ebb-b3af-b5db9a09c5b4",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "TMC",
+   "visible": true
+  },
+  {
+   "id": "bb525f3f-c0b3-4cf9-bd71-a9700d0fd991",
+   "parent_id": "d9356ae8-94a8-4a23-a695-c5a3b81aa252",
+   "name": "WHOLESALE",
+   "visible": true
+  },
+  {
+   "id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "parent_id": null,
+   "name": "Group",
+   "visible": true
+  },
+  {
+   "id": "2d29b2ee-c535-4b89-8b64-688c10c96a9e",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP",
+   "visible": true
+  },
+  {
+   "id": "dfd82368-20ed-4b15-998c-afbfdf60e9e9",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP ASSOCIATION AND CONVENTION",
+   "visible": true
+  },
+  {
+   "id": "6090963a-8ee4-4653-881b-f2e4689ebaf9",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP CITYWIDE",
+   "visible": true
+  },
+  {
+   "id": "ecd43ddd-a502-4f29-b5fa-f2e55f8c3450",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP CORPORATE",
+   "visible": true
+  },
+  {
+   "id": "0e6d9208-bafd-42dc-bd4f-984060d88421",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP GOVERNMENT",
+   "visible": true
+  },
+  {
+   "id": "bf44d2db-3698-4f2d-872c-40b20b673bd9",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP INTERNAL",
+   "visible": true
+  },
+  {
+   "id": "bd806010-761f-4c27-bd30-be3dea1495d4",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP SMERF",
+   "visible": true
+  },
+  {
+   "id": "8d7ee78e-84a6-4594-8da4-3a1a6f1d7073",
+   "parent_id": "b9f2a3b9-4337-49da-81c4-ab2aac6e0ea5",
+   "name": "GROUP TOUR AND WHOLESALE",
+   "visible": true
+  },
+  {
+   "id": "da5cc541-3cbb-44a0-b704-dae2cfd2b9cc",
+   "parent_id": null,
+   "name": "Contracted",
+   "visible": true
+  },
+  {
+   "id": "be7e9e42-d163-4b3d-b40f-a337627e29ae",
+   "parent_id": "da5cc541-3cbb-44a0-b704-dae2cfd2b9cc",
+   "name": "CONTRACT",
+   "visible": true
+  },
+  {
+   "id": "2695cf60-cf98-40c1-a961-bfd0468c8581",
+   "parent_id": null,
+   "name": "Other",
+   "visible": true
+  },
+  {
+   "id": "ac0b5b34-f50c-4c28-9bf1-af4dd1ba7652",
+   "parent_id": "2695cf60-cf98-40c1-a961-bfd0468c8581",
+   "name": "COMPLIMENTARY",
+   "visible": true
+  },
+  {
+   "id": "d40277ef-180c-43d1-9803-16272946922e",
+   "parent_id": "2695cf60-cf98-40c1-a961-bfd0468c8581",
+   "name": "HOUSE USE",
+   "visible": true
+  }
+ ]
+}

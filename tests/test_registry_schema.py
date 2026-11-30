@@ -68,6 +68,7 @@ def test_bronze_copy_spec_targets_production() -> None:
         "mlt_lighthouse_ota__events_hotel_202158",
         "mlt_lighthouse_ota__holidays_hotel_202158",
         "mlt_lighthouse_ota__demand_hotel_202158",
+        "mlt_lighthouse_ota__forecast_v2_hotel_202158",
         "mlt_lighthouse_ota__smart_insights_hotel_202158",
         "mlt_lighthouse_ota__ota_ranking_summary_hotel_202158",
         "mlt_lighthouse_ota__ota_ranking_daily_hotel_202158",

@@ -85,13 +85,19 @@ models:
         tests: [not_null]
 
   - name: mlt_mart__commercial__forecast_daily
-    description: Wide forecast mart with expanded date/category/segment hierarchy rows.
+    description: >-
+      The Forecast page as it stands now: one row per stay date and grid row (hotel total,
+      category, segment) from the latest forecast-v2 snapshot. Each column group (user forecast,
+      OTB, group block, budget, BI forecast, RMS forecast) as rooms, ADR and revenue; capacity on
+      the hotel row.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [property_id, stay_date, row_key]
     columns:
       - name: property_id
         tests: [not_null]
-      - name: record_hash
-        tests: [not_null]
-      - name: run_timestamp
+      - name: as_of_date
         tests: [not_null]
       - name: stay_date
         tests: [not_null]

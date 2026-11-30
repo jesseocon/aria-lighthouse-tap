@@ -174,7 +174,7 @@ def manifest() -> dict[str, Any]:
         "display_name": "Lighthouse",
         "logo": "/logos/lighthouse.png",
         "version": _version(),
-        "description": "Lighthouse (OTA Insight) rates, parity, strategy, events, demand, OTA rankings, and rate strategy.",
+        "description": "Lighthouse (OTA Insight) rates, parity, strategy, events, demand, OTA rankings, rate strategy, and the Forecast page.",
         # Room for a login's queue in one chain (Lighthouse runs take 15-50 minutes each).
         "job": {"name": JOB_NAME, "timeout_seconds": 12 * 3600},
         "progress": "v1",

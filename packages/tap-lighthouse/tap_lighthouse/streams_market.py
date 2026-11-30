@@ -39,8 +39,28 @@ from tap_lighthouse.market_api import (
     week_monday,
     week_offsets_to_fetch,
 )
+from tap_lighthouse.api_client import LighthouseApiError
+from tap_lighthouse.budget_months import resolve_budget_months
+from tap_lighthouse.forecast_api import (
+    BUDGET_FORECAST_FEATURE,
+    budget_forecast_request,
+    build_forecast_v2_records,
+    forecast_capacity_request,
+    forecast_entries_request,
+    forecast_hierarchy_request,
+    forecast_subscription_id,
+    main_forecast_entry,
+)
+from tap_lighthouse.lighthouse_api import (
+    featurescontexts_request,
+    hotels_request,
+    month_bounds,
+    parse_hotel_context,
+    subscription_features,
+)
 from tap_lighthouse.market_schemas import (
     build_demand_schema,
+    build_forecast_v2_schema,
     build_events_schema,
     build_holidays_schema,
     build_ranking_daily_schema,
@@ -173,6 +193,102 @@ class DemandStream(MarketApiStream):
             )
             fields["rows"] = len(records)
             yield from records
+
+
+class ForecastV2Stream(MarketApiStream):
+    """The Forecast page's day-by-day grid: user forecast, OTB, group block, budget, BI and RMS forecast.
+
+    One row per stay date and grid row (hotel total, category, segment), each column group as
+    rooms, ADR and revenue. Daily snapshot keyed on as_of_date, so forecast history builds up.
+    Months: forecast_start_month (default this month) through this month + forecast_forward_months.
+    """
+
+    name = "forecast-v2"
+    primary_keys = ("hotel_id", "as_of_date", "stay_date", "row_key")
+    replication_key = "as_of_date"
+    schema = build_forecast_v2_schema()
+    page_path = "/hotel/{hotel_id}/forecast"
+
+    def forecast_target(self, client: ApiClient) -> tuple[str, str] | None:
+        """(BI subscription id, forecast entry id) the page opens, or None (with a notice) when there is none."""
+        hotels = client.fetch_json(hotels_request(self.base_url, self.hotel_id))
+        subscription_id = forecast_subscription_id(hotels, self.hotel_id)
+        try:
+            hotel = parse_hotel_context(hotels)
+            payload = client.fetch_json(featurescontexts_request(self.base_url, hotel.subject_hotelinfo_id))
+            features = subscription_features(payload, subscription_id)
+        except (LighthouseApiError, ValueError, KeyError) as exc:
+            self.logger.warning("Could not read Lighthouse features for %s (%s)", subscription_id, exc)
+            features = None
+        if features is not None and BUDGET_FORECAST_FEATURE not in features:
+            self.notice(
+                f"Subscription {subscription_id} has no {BUDGET_FORECAST_FEATURE}; {self.name} is empty for this hotel",
+                code="not_in_subscription",
+            )
+            return None
+        entries = self.fetch_optional(client, forecast_entries_request(self.base_url, subscription_id))
+        entry = main_forecast_entry(entries or {})
+        if entry is None:
+            if entries is not None:
+                self.notice(
+                    f"Lighthouse has no forecast entry for subscription {subscription_id}; {self.name} is empty",
+                    code="no_forecast_entry",
+                )
+            return None
+        return subscription_id, str(entry["id"])
+
+    @override
+    def extract_lighthouse_records(self, page: Page, context: Context | None) -> Iterable[dict]:
+        config = self.lighthouse_tap.config
+        as_of_date = today_iso()
+        start_month = config.get("forecast_start_month")
+        months = resolve_budget_months(
+            start_month=str(start_month) if start_month else None,
+            forward_months=int(config.get("forecast_forward_months", 2)),
+        )
+        self.open_page(page)
+        client = self.api_client(page)
+        target = self.forecast_target(client)
+        if target is None or not months:
+            self.mark_as_of_synced(as_of_date, context)
+            return
+        subscription_id, entry_id = target
+        self.logger.info(
+            "forecast-v2: hotel %s reads subscription %s, entry %s, months %s..%s",
+            self.hotel_id, subscription_id, entry_id, months[0], months[-1],
+        )
+        pacer = self.api_pacer()
+        total = 0
+        for index, month in enumerate(months, start=1):
+            first, last = month_bounds(month)
+            start, end = first.isoformat(), last.isoformat()
+            with progress(self.logger, self.name, index, len(months), month=month) as fields:
+                pacer.pause()
+                hierarchy, capacity, grid = client.fetch_all(
+                    [
+                        forecast_hierarchy_request(self.base_url, subscription_id, entry_id),
+                        forecast_capacity_request(self.base_url, subscription_id, start_date=start, end_date=end),
+                        budget_forecast_request(
+                            self.base_url, subscription_id, entry_id, start_date=start, end_date=end
+                        ),
+                    ]
+                )
+                records = build_forecast_v2_records(
+                    grid.json(),
+                    hierarchy.json(),
+                    capacity.json(),
+                    hotel_id=self.hotel_id,
+                    subscription_id=subscription_id,
+                    entry_id=entry_id,
+                    month=month,
+                    as_of_date=as_of_date,
+                    extracted_at=_now(),
+                )
+                fields["rows"] = len(records)
+                total += len(records)
+                yield from records
+        if not total:
+            self.mark_as_of_synced(as_of_date, context)
 
 
 class SmartInsightsStream(MarketApiStream):
@@ -400,6 +516,7 @@ MARKET_STREAMS = (
     EventsStream,
     HolidaysStream,
     DemandStream,
+    ForecastV2Stream,
     SmartInsightsStream,
     OtaRankingSummaryStream,
     OtaRankingDailyStream,

@@ -1,0 +1,15 @@
+{
+ "hotels": [
+  {
+   "id": 361466,
+   "hotelinfo": 4633872
+  }
+ ],
+ "unifiedhotelviews": [
+  {
+   "subscription_id": 361466,
+   "bi_redirect_id": 367471,
+   "ratei_redirect_id": null
+  }
+ ]
+}

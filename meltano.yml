@@ -359,6 +359,9 @@ plugins:
         demand:
           replication-method: INCREMENTAL
           replication-key: as_of_date
+        forecast-v2:
+          replication-method: INCREMENTAL
+          replication-key: as_of_date
         smart-insights:
           replication-method: INCREMENTAL
           replication-key: as_of_date

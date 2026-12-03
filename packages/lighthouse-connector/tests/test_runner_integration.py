@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 from aria_runner import service
-from aria_runner.connectors import ConnectorManifest
+from aria_connector_sdk.connectors import ConnectorManifest
 from aria_runner.db import Database, RunStatus
 from aria_runner.execute import execute_run
 from aria_runner.launcher import LaunchResult
-from aria_runner.sessions import FileSessionStore
+from aria_connector_sdk.sessions import FileSessionStore
 from aria_runner.settings import Settings
 from test_connector import ROOT, SLUG, FakeRunner
 

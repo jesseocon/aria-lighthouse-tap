@@ -7,8 +7,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from aria_runner.connectors import ConnectorManifest, load_connector, validate_params
-from aria_runner.sdk import RunContext
+from aria_connector_sdk.connectors import ConnectorManifest, load_connector, validate_params
+from aria_connector_sdk.sdk import RunContext
 
 from lighthouse_connector import runtime as lighthouse
 from lighthouse_connector.local import connections_payload, registry_configs
@@ -304,7 +304,7 @@ def test_bronze_selectors_cover_every_stream_source(config) -> None:  # noqa: AN
 
 @pytest.mark.parametrize("stealth", [None, False, True])
 def test_the_stealth_setting_reaches_the_tap_only_when_set(stealth) -> None:
-    from aria_runner.connectors import validate_config
+    from aria_connector_sdk.connectors import validate_config
 
     from lighthouse_connector.plan import RunOptions, property_from_config, tap_env
 

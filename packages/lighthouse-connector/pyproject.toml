@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "aria-runner connector: Lighthouse scrape, bronze copy, and dbt per property"
 requires-python = ">=3.11"
 dependencies = [
-    "aria-runner",
+    "aria-connector-sdk",
     "pyyaml>=6",
     "singer-playwright",
 ]

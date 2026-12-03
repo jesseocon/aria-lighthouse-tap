@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from aria_runner.connectors import ConnectorManifest, validate_config
+from aria_connector_sdk.connectors import ConnectorManifest, validate_config
 
 from lighthouse_connector.manifest import KEY, manifest
 from lighthouse_connector.plan import SyncPlan, build_plan, meltano

@@ -8,7 +8,7 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from aria_runner.sdk import LoginHandoff, ReauthRequired, RunContext, RunResult
+from aria_connector_sdk.sdk import LoginHandoff, ReauthRequired, RunContext, RunResult
 
 from lighthouse_connector.manifest import KEY, manifest
 from lighthouse_connector.plan import build_plan

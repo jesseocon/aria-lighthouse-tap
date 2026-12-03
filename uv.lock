@@ -59,19 +59,58 @@ wheels = [
 ]
 
 [[package]]
+name = "aria-connector-sdk"
+version = "0.1.0"
+source = { directory = "../aria-runner/packages/aria-connector-sdk" }
+dependencies = [
+    { name = "google-auth" },
+    { name = "google-cloud-storage" },
+    { name = "jsonschema" },
+    { name = "pydantic" },
+    { name = "pydantic-settings" },
+    { name = "requests" },
+]
+
+[package.optional-dependencies]
+browser = [
+    { name = "patchright" },
+    { name = "playwright" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "google-auth", specifier = ">=2.34" },
+    { name = "google-cloud-bigquery", marker = "extra == 'bigquery'", specifier = ">=3.25" },
+    { name = "google-cloud-storage", specifier = ">=2.18" },
+    { name = "jsonschema", specifier = ">=4.23" },
+    { name = "patchright", marker = "extra == 'browser'", specifier = "==1.64.4" },
+    { name = "playwright", marker = "extra == 'browser'", specifier = "==1.63.0" },
+    { name = "pydantic", specifier = ">=2.8" },
+    { name = "pydantic-settings", specifier = ">=2.4" },
+    { name = "requests", specifier = ">=2.32" },
+]
+provides-extras = ["bigquery", "browser"]
+
+[[package]]
 name = "aria-lighthouse-tap"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "aria-runner", extra = ["browser"] },
+    { name = "aria-connector-sdk", extra = ["browser"] },
     { name = "lighthouse-connector" },
     { name = "meltano" },
     { name = "singer-playwright" },
     { name = "tap-lighthouse" },
 ]
 
+[package.optional-dependencies]
+runner = [
+    { name = "aria-runner", extra = ["browser"] },
+]
+
 [package.dev-dependencies]
 dev = [
+    { name = "aria-runner", extra = ["browser"] },
     { name = "pytest" },
     { name = "pyyaml" },
     { name = "singer-sdk", extra = ["testing"] },
@@ -79,15 +118,18 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "aria-runner", extras = ["browser"], directory = "../aria-runner" },
+    { name = "aria-connector-sdk", extras = ["browser"], directory = "../aria-runner/packages/aria-connector-sdk" },
+    { name = "aria-runner", extras = ["browser"], marker = "extra == 'runner'", directory = "../aria-runner" },
     { name = "lighthouse-connector", editable = "packages/lighthouse-connector" },
     { name = "meltano", specifier = ">=4.0" },
     { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.1" },
     { name = "tap-lighthouse", editable = "packages/tap-lighthouse" },
 ]
+provides-extras = ["runner"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "aria-runner", extras = ["browser"], directory = "../aria-runner" },
     { name = "pytest", specifier = ">=9" },
     { name = "pyyaml", specifier = ">=6" },
     { name = "singer-sdk", extras = ["testing"] },
@@ -1128,14 +1170,14 @@ name = "lighthouse-connector"
 version = "0.1.0"
 source = { editable = "packages/lighthouse-connector" }
 dependencies = [
-    { name = "aria-runner" },
+    { name = "aria-connector-sdk" },
     { name = "pyyaml" },
     { name = "singer-playwright" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "aria-runner", directory = "../aria-runner" },
+    { name = "aria-connector-sdk", directory = "../aria-runner/packages/aria-connector-sdk" },
     { name = "pyyaml", specifier = ">=6" },
     { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.1" },
 ]

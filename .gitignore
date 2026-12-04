@@ -33,3 +33,6 @@ transform/logs/
 .idea/
 .vscode/
 *.swp
+
+# The pinned aria-connector-sdk wheel fetched into the build context (Dockerfile, HARNESS=sdk).
+sdk-dist/

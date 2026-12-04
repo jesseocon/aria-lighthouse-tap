@@ -5,17 +5,13 @@ description = "Meltano project for Lighthouse (OTA Insight) via Playwright tap."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    # The connector API and the run API harness. The whole runner (the database harness) is the
-    # "runner" extra: HARNESS=runner images (the default) install it, HARNESS=sdk images don't.
+    # The connector API and the run API harness.
     "aria-connector-sdk[browser]",
     "lighthouse-connector",
     "singer-playwright",
     "tap-lighthouse",
     "meltano>=4.0",
 ]
-
-[project.optional-dependencies]
-runner = ["aria-runner[browser]"]
 
 [tool.uv.workspace]
 members = [

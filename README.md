@@ -167,10 +167,10 @@ transform/                   # dbt silver + gold models
 **Docker (connector image for aria-runner):**
 
 ```bash
-docker build --build-arg ARIA_RUNNER_IMAGE=aria-runner:latest -t aria-connector-lighthouse .
+docker build -t aria-connector-lighthouse .
 ```
 
-The image entry point is `python -m aria_runner execute --run-id …`: one sync run per Cloud Run Job execution.
+The image entry point is `python -m aria_connector_sdk execute --run-id …`: one sync run per Cloud Run Job execution.
 
 ## Org sync runner
 

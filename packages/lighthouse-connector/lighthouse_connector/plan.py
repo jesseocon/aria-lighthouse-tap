@@ -81,6 +81,8 @@ class Command:
     bronze_check: Command | None = None
     # Bronze table -> dbt selector for the models it feeds; only present tables are built.
     bronze_selectors: dict[str, str] = field(default_factory=dict)
+    # dbt run: the BigQuery project it builds into (its models go in the run's loaded_tables).
+    builds_project: str | None = None
 
 
 @dataclass
@@ -93,6 +95,10 @@ class SyncPlan:
     scrape: Command | None
     copy_bronze: Command | None
     transforms: list[Command]
+    # Where the scrape loads: stream -> bronze table, in bronze_project.bronze_dataset.
+    bronze: dict[str, str] | None = None
+    bronze_project: str | None = None
+    bronze_dataset: str | None = None
 
 
 def meltano_executable() -> str:
@@ -272,6 +278,7 @@ def build_plan(
                     env=dbt_env(prop, env),
                     bronze_check=check,
                     bronze_selectors=selectors,
+                    builds_project=p.bq_project_for_environment(prop, env),
                 )
             )
             if run_tests:
@@ -294,6 +301,9 @@ def build_plan(
         scrape=scrape,
         copy_bronze=copy_bronze,
         transforms=transforms,
+        bronze={stream: alias["__alias__"] for stream, alias in p.stream_maps(prop).items()},
+        bronze_project=p.bq_project_for_environment(prop, scrape_env),
+        bronze_dataset=p.bronze_dataset(str(prop["org_id"])),
     )
 
 

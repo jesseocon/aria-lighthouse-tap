@@ -111,6 +111,7 @@ class LighthouseConnector:
             project_root(),
             ContextRunner(ctx),
             system_db_uri=f"sqlite:///{ctx.work_dir / 'meltano.db'}",
+            tables=ctx,
         )
         prior = (ctx.state or {}).get(plan.scrape_env)
         singer_state, metrics = sync.execute(plan, prior_state=prior, manage_state=True)

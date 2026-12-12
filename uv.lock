@@ -60,7 +60,7 @@ wheels = [
 
 [[package]]
 name = "aria-connector-sdk"
-version = "0.1.0"
+version = "0.1.17"
 source = { directory = "../aria-runner/packages/aria-connector-sdk" }
 dependencies = [
     { name = "google-auth" },
@@ -116,7 +116,7 @@ requires-dist = [
     { name = "aria-connector-sdk", extras = ["browser"], directory = "../aria-runner/packages/aria-connector-sdk" },
     { name = "lighthouse-connector", editable = "packages/lighthouse-connector" },
     { name = "meltano", specifier = ">=4.0" },
-    { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.1" },
+    { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.2" },
     { name = "tap-lighthouse", editable = "packages/tap-lighthouse" },
 ]
 
@@ -135,6 +135,7 @@ source = { directory = "../aria-runner" }
 dependencies = [
     { name = "alembic" },
     { name = "aria-sheets-table" },
+    { name = "cryptography" },
     { name = "google-cloud-run" },
     { name = "google-cloud-storage" },
     { name = "jsonschema" },
@@ -157,6 +158,7 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.13" },
     { name = "aria-sheets-table", git = "https://github.com/growth-nirvana/tap-googlesheetsrange.git?subdirectory=packages%2Fsheets-table&rev=v1.6.0" },
     { name = "croniter", marker = "extra == 'api'", specifier = ">=3.0" },
+    { name = "cryptography", specifier = ">=43" },
     { name = "fastapi", marker = "extra == 'api'", specifier = ">=0.115" },
     { name = "fastapi", marker = "extra == 'browser'", specifier = ">=0.115" },
     { name = "google-auth", marker = "extra == 'api'", specifier = ">=2.34" },
@@ -1172,7 +1174,7 @@ dependencies = [
 requires-dist = [
     { name = "aria-connector-sdk", directory = "../aria-runner/packages/aria-connector-sdk" },
     { name = "pyyaml", specifier = ">=6" },
-    { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.1" },
+    { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.2" },
 ]
 
 [[package]]
@@ -2383,8 +2385,8 @@ wheels = [
 
 [[package]]
 name = "singer-playwright"
-version = "0.12.1"
-source = { git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.1#67c7424ab7d3f61d777b21065871abda69baf1f6" }
+version = "0.12.2"
+source = { git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.2#7cb28d946c74d31aaac2fedbe6df64ba5db49344" }
 dependencies = [
     { name = "patchright" },
     { name = "playwright" },
@@ -2542,7 +2544,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.1" },
+    { name = "singer-playwright", git = "https://github.com/jesseocon/aria-singer-playwright.git?rev=v0.12.2" },
     { name = "singer-sdk", specifier = "~=0.54.5" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'", specifier = ">=4.5.0" },
 ]

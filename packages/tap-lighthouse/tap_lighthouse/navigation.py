@@ -118,7 +118,7 @@ def wait_for_day_by_day_table(
 
         elapsed = int(time.time() - (deadline - timeout_ms / 1000))
         if elapsed >= 10 and elapsed % 10 == 0 and elapsed != last_log:
-            print(f"Waiting for Spider table ({view})… {elapsed}s")
+            logger.info("Waiting for Spider table (%s)… %ss", view, elapsed)
             last_log = elapsed
 
         frame.page.wait_for_timeout(2000)
